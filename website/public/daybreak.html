@@ -15,6 +15,49 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='-32%20-32%2064%2064'%3e%3cg%20stroke='%23243ed8'%20fill='none'%20stroke-width='1.9'%3e%3cellipse%20rx='29'%20ry='10'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(22.5)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(45)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(67.5)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(90)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(112.5)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(135)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(157.5)'/%3e%3c/g%3e%3c/svg%3e">
   <script type="module" crossorigin src="/assets/daybreak/index-CENkUnIY.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/daybreak/style-DguMwSko.css">
+<style>header .brand {margin-right:0}
+#intro-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.62em;
+  margin-right:auto;
+  min-width:44px;
+  min-height:44px;
+  border-radius:22px;
+}
+#intro-toggle .transport {width:32px;height:32px;color:var(--blue)}
+#intro-toggle:hover .transport {color:var(--ink)}
+#intro-toggle .pause,#intro-toggle.playing .play {display:none}
+#intro-toggle.playing .pause {display:block}
+#intro-toggle .wave {width:52px;height:auto}
+#intro-toggle .elapsed {clip-path:inset(0 calc(100% - var(--elapsed,0%)) 0 0)}
+#intro-toggle.started.away {
+  position:fixed;
+  right:var(--edge);
+  top:calc(12px + env(safe-area-inset-top));
+  background:var(--paper);
+  box-shadow:0 2px 12px #10163326;
+}
+#intro-toggle.started.away :is(span,.wave) {display:none}
+@media (max-width:910px) {
+  header {gap:1em}
+}
+@media (max-width:650px) {
+  #intro-toggle .wave {display:none}
+  header {gap:.55em}
+}
+@media (max-width:590px) and (min-width:541px),(max-width:460px) {
+  #intro-toggle span {display:none}
+}
+@media (max-width:420px) {
+  header .brand {font-size:clamp(23px,6.3vw,26px)}
+  header .email {padding-inline:.74em}
+}
+@media (min-width:371px) and (max-width:395px) {
+  header .email svg {display:none}
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#rick">Skip the story</a>
@@ -43,7 +86,23 @@
       <div class="frame" data-step="0">
         <header>
           <a class="brand" href="#story" translate="no"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='-32%20-32%2064%2064'%3e%3cg%20stroke='%23243ed8'%20fill='none'%20stroke-width='1.9'%3e%3cellipse%20rx='29'%20ry='10'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(22.5)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(45)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(67.5)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(90)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(112.5)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(135)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(157.5)'/%3e%3c/g%3e%3c/svg%3e" width="44" height="44" alt="">oceanheart.ai</a>
-          <a class="meet" href="#rick">Meet Rick</a>
+          <audio id="intro-audio" src="/assets/daybreak/intro-ae54b5143f73.mp3" autoplay preload="metadata"></audio>
+<button type="button" id="intro-toggle" aria-controls="intro-audio" aria-label="Play intro" title="Play intro">
+  <svg class="transport" aria-hidden="true" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="16" fill="currentColor"/>
+    <path class="play" d="M12 9.5v13L23 16z" fill="white"/>
+    <path class="pause" d="M11 10h3.5v12H11zm6.5 0H21v12h-3.5z" fill="white"/>
+  </svg>
+  <span>Intro</span>
+  <svg class="wave" aria-hidden="true" viewBox="0 0 62 24" stroke-width="2" stroke-linecap="round">
+    <defs>
+      <path id="intro-peaks" d="M1 2v20m4-17v14m4-8v2m4-9v16m4-13v10m4-8v6m4-6v6m4-10v14m4-9v4m4-9v14m4-12v10m4-11v12m4-13v14m4-11v8m4-7v6m4-4v2"/>
+    </defs>
+    <use href="#intro-peaks" stroke="currentColor" opacity=".48"/>
+    <use href="#intro-peaks" class="elapsed" stroke="var(--blue)"/>
+  </svg>
+</button>
+<a class="meet" href="#rick">Meet Rick</a>
           <a class="faq-link" href="#questions">Questions</a>
           <a class="email" href="mailto:rick@oceanheart.ai">Email Rick <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </header>
@@ -91,7 +150,7 @@
         <section class="scene active">
           <div class="label"><svg aria-hidden="true"><use href="#sun"/></svg>Rick Hallett</div>
           <h1>Psychotherapist.<br><em>AI engineer.</em></h1>
-          <p>We meet one to one in therapy. I build a private AI around what we learn, so you can practise difficult conversations between sessions. It runs offline on your device.</p>
+          <p>We meet one to one in therapy. I build a private AI called Hush around what we learn, so you can practise difficult conversations between sessions. It runs offline on your device.</p>
           <div class="actions">
             <button class="pill" data-next>Follow a session <svg aria-hidden="true"><use href="#arrow"/></svg></button>
             <button class="try" aria-haspopup="dialog">Try a rehearsal</button>
@@ -215,5 +274,39 @@
     <p id="line" aria-live="polite"></p>
     <div id="choices"></div>
   </dialog>
+<script type="module">const audio = document.getElementById('intro-audio')
+const button = document.getElementById('intro-toggle')
+
+// Native autoplay can be declined. Show the actual playback state, and
+// never use an unrelated click on the page to start audio.
+function sync() {
+  const playing = !audio.paused && !audio.ended && !audio.error
+  const action = audio.error ? 'Retry' : playing ? 'Pause' : audio.ended ? 'Replay' : audio.currentTime ? 'Resume' : 'Play'
+  button.title = action + ' intro'
+  button.setAttribute('aria-label', button.title)
+  button.classList.toggle('playing', playing)
+  button.classList.toggle('started', playing || (audio.currentTime > 0 && !audio.ended))
+}
+
+for (const event of ['play','pause','ended','error']) audio.addEventListener(event, sync)
+audio.addEventListener('timeupdate', () => {
+  if (audio.duration) button.style.setProperty('--elapsed', 100 * audio.currentTime / audio.duration + '%')
+})
+button.addEventListener('click', async () => {
+  if (!audio.paused && !audio.error) return audio.pause()
+  if (audio.error) audio.load()
+  try {
+    await audio.play()
+  } catch {
+    sync()
+  }
+})
+sync()
+
+// Keep pause within reach if the visitor reads beyond the sticky story.
+new IntersectionObserver(([entry]) => {
+  button.classList.toggle('away', !entry.isIntersecting)
+}).observe(button.closest('header'))
+</script>
 </body>
 </html>
