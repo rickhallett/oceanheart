@@ -58,7 +58,14 @@
   header .email svg {display:none}
 }
 </style>
-<style>/* The mark travels with the product name when the paragraph wraps. */
+<style>.brand .ripple {
+  width:1.05em;
+  height:1.05em;
+  overflow:visible;
+  flex:none;
+}
+
+/* The mark travels with the product name when the paragraph wraps. */
 .product-name {
   white-space:nowrap;
   color:var(--blue);
@@ -132,7 +139,36 @@
     <div id="story">
       <div class="frame" data-step="0">
         <header>
-          <a class="brand" href="#story" translate="no"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='-32%20-32%2064%2064'%3e%3cg%20stroke='%23243ed8'%20fill='none'%20stroke-width='1.9'%3e%3cellipse%20rx='29'%20ry='10'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(22.5)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(45)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(67.5)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(90)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(112.5)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(135)'/%3e%3cellipse%20rx='29'%20ry='10'%20transform='rotate(157.5)'/%3e%3c/g%3e%3c/svg%3e" width="44" height="44" alt="">oceanheart.ai</a>
+          <a class="brand" href="#story" translate="no"><svg class="ripple" xmlns="http://www.w3.org/2000/svg" viewBox="-1 21 1252 1252" width="44" height="44" aria-hidden="true" fill="#243ed8" fill-rule="evenodd"><path class="outer" d="M 471 713.7
+    C 251.8 724.4, 82.4 785.2, 55.2 863
+    C 25.5 947.9, 208.6 1032.8, 467 1053.9
+    C 746.3 1076.7, 1018.3 1037.5, 1143.5 956.5
+    C 1278.8 868.9, 1153.9 756, 885.4 723
+    C 830.9 716.4, 738.5 710.8, 742.1 714.5
+    C 742.9 715.2, 760.7 718.5, 791.5 723.5
+    C 870.1 736.4, 919.6 748, 960.5 762.9
+    C 987.8 772.8, 994.6 775.6, 1011.5 784
+    C 1154.2 854.3, 1088.7 940.4, 860 983
+    C 566.6 1037.6, 191.9 978.6, 164.5 873.5
+    C 147.5 807.9, 272.1 748.6, 493.5 717
+    C 501.8 715.8, 509.2 714.4, 510 713.9
+    C 511.4 713.1, 486.3 713, 471 713.7"/><path class="inner" d="M 591.5 770.6
+    C 438.9 775.6, 340.5 806.4, 340.5 849
+    C 340.6 905.7, 523.6 942.1, 720 924.4
+    C 986.2 900.5, 970 788.4, 698 772.5
+    C 673.2 771, 611.6 769.9, 591.5 770.6
+    M 587 779.6
+    C 513.1 786.3, 466 798.7, 439.2 818.4
+    C 385.9 857.7, 503.5 900.1, 649.2 894.1
+    C 835.5 886.5, 888.5 820.1, 732.5 789.6
+    C 720.5 787.3, 715.9 786.5, 698 783.9
+    C 674.8 780.4, 606.9 777.8, 587 779.6"/><ellipse cx="625" cy="820" rx="0" ry="0" fill="none" stroke="#243ed8" stroke-width="29" opacity="0"/><path class="drop" d="M 624.1 254.3
+    C 615.4 332, 597.4 385.4, 556 456
+    C 500.1 551.3, 489.8 602.9, 516.2 655.5
+    C 568.4 759.3, 703.1 749.4, 740.3 639
+    C 758.7 584.4, 749.1 543.9, 696 452
+    C 652.3 376.3, 635.3 325.9, 630 256.5
+    C 627.8 227.5, 627.1 227.3, 624.1 254.3"/></svg>oceanheart.ai</a>
           <audio id="intro-audio" src="/assets/daybreak/intro-ae54b5143f73.mp3" autoplay preload="metadata"></audio>
 <button type="button" id="intro-toggle" aria-controls="intro-audio" aria-label="Play intro" title="Play intro">
   <svg class="transport" aria-hidden="true" viewBox="0 0 32 32">
@@ -757,6 +793,106 @@ window.addEventListener('scroll',sync,{passive:true})
 window.addEventListener('resize',sync)
 reduced.addEventListener('change',sync)
 sync()
+</script>
+<script type="module">const logo = document.querySelector('.brand .ripple')
+const drop = logo.querySelector('.drop')
+const crest = logo.querySelector('ellipse')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+
+// Project the travelling crest onto the same shallow plane as the two
+// original rings. Invert r = 890t / (1 + .46t) to time each ring's response.
+function ring(selector, radius) {
+  const path = logo.querySelector(selector)
+  const rest = path.getAttribute('d')
+  const arrival = radius / (890 - .46 * radius)
+  const centre = 820 + .12 * radius
+  const points = []
+  const segments = rest.replace(/([\d.]+) ([\d.]+)/g, (_, x, y) => {
+    points.push([+x,+y])
+    return '|'
+  }).split('|')
+  return function draw(time, impact) {
+    if (time === null) return path.setAttribute('d',rest)
+    const age = Math.max(0,impact - arrival)
+    const energy = Math.sqrt(250 / radius) * Math.exp(-3.2 * age)
+    const lift = 61 * energy * Math.sin(10 * age)
+    const swell = 76 * energy * Math.sin(8 * age)
+    // Two much smaller passing swells bend the contours between drops.
+    let outline = segments[0]
+    for (const [i,[x,y]] of points.entries()) {
+      const u = (x - 625) / radius, v = (y - centre) / radius
+      const drift = 11 * Math.sin(x * .006 + time * 2.2)
+                  + 7 * Math.sin(y * .012 - x * .003 + time * 3.1)
+      outline += (x + u * swell).toFixed(1) + ' ' +
+                 (y + v * swell - lift + drift).toFixed(1) + segments[i+1]
+    }
+    path.setAttribute('d',outline)
+  }
+}
+
+const inner = ring('.inner',250)
+const outer = ring('.outer',545)
+let time = 0, contact = 1.45
+function paint() {
+  const t = time - contact
+  // The suspended drop lengthens under gravity, touches the pool, then
+  // recoils under surface tension. Narrow it as it stretches to conserve volume.
+  const stretch = t < 0
+    ? 1 - Math.cos(Math.max(0,1 + t / 1.15) * Math.PI / 2)
+    : Math.exp(-5.5 * t) * (Math.cos(9 * t) + .76 * Math.sin(9 * t))
+  const height = 1 + .15 * stretch + .016 * Math.sin(time * 2.8)
+  const y = 239 + 29 * stretch + 9 * Math.sin(time * 1.9)
+  drop.setAttribute('transform',`translate(627 ${y}) scale(${1/Math.sqrt(height)} ${height}) translate(-627 -239)`)
+  if (t > 0 && t < 1) {
+    const radius = 890 * t / (1 + .46 * t)
+    crest.setAttribute('rx',radius)
+    crest.setAttribute('ry',radius * .28)
+    crest.setAttribute('cy',820 + .12 * radius)
+    crest.setAttribute('opacity',.78 * Math.sin(Math.PI * t) ** 2)
+  } else if (crest.getAttribute('opacity') !== '0') {
+    crest.setAttribute('opacity',0)
+  }
+  inner(time,t)
+  outer(time,t)
+  if (t > 2.8) contact = time + 3.4 + .8 * Math.sin(time * .73)
+}
+
+let frame = 0, last = 0, visible = false
+function tick(now) {
+  frame = requestAnimationFrame(tick)
+  if (now - last < 32) return
+  time += Math.min(.065,(now - last) / 1000)
+  last = now
+  paint()
+}
+
+function sync() {
+  const still = reduced.matches || document.documentElement.classList.contains('still')
+  if (visible && !document.hidden && !still) {
+    if (!frame) {
+      last = performance.now()
+      frame = requestAnimationFrame(tick)
+    }
+    return
+  }
+  cancelAnimationFrame(frame)
+  frame = 0
+  if (still) {
+    time = 0
+    contact = 1.45
+    drop.removeAttribute('transform')
+    crest.setAttribute('opacity',0)
+    inner(null)
+    outer(null)
+  }
+}
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting
+  sync()
+}).observe(logo)
+new MutationObserver(sync).observe(document.documentElement,{attributeFilter:['class']})
+document.addEventListener('visibilitychange',sync)
+reduced.addEventListener('change',sync)
 </script>
 </body>
 </html>
