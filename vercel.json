@@ -21,6 +21,36 @@
   ],
   "redirects": [
     {
+      "source": "/sessions",
+      "destination": "https://www.oceanheart.ai/",
+      "permanent": true
+    },
+    {
+      "source": "/sessions/",
+      "destination": "https://www.oceanheart.ai/",
+      "permanent": true
+    },
+    {
+      "source": "/act",
+      "destination": "https://www.oceanheart.ai/",
+      "permanent": true
+    },
+    {
+      "source": "/act/",
+      "destination": "https://www.oceanheart.ai/",
+      "permanent": true
+    },
+    {
+      "source": "/human-work",
+      "destination": "https://www.oceanheart.ai/",
+      "permanent": true
+    },
+    {
+      "source": "/human-work/",
+      "destination": "https://www.oceanheart.ai/",
+      "permanent": true
+    },
+    {
       "source": "/studio/possibilities",
       "destination": "/studio",
       "permanent": true

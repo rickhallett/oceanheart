@@ -1,0 +1,16 @@
+body {
+  min-height:100svh;
+  background:linear-gradient(155deg,#ffe3d1,transparent 36rem) var(--paper);
+  padding:clamp(24px,5vw,72px) var(--edge) max(3rem,env(safe-area-inset-bottom));
+}
+main {max-width:41rem;margin-inline:auto}
+a {color:var(--blue);text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+a:hover {color:var(--ink)}
+.home {display:inline-flex;align-items:center;min-height:44px;font:2rem/1 var(--display);letter-spacing:-.03em;text-decoration:none}
+.label {margin:clamp(2.4rem,6vw,5rem) 0 1rem;font-size:.76rem}
+h1 {font-size:clamp(3rem,9vw,6.5rem);margin-bottom:.42em}
+h2 {font-size:clamp(2rem,5vw,2.75rem);line-height:1.08;margin:1.15em 0 .4em}
+p {font-size:clamp(1.03rem,2vw,1.15rem);line-height:1.6}
+p+p {margin-top:.8em}
+.links {display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.links a {display:inline-flex;align-items:center;min-height:44px}

@@ -24,7 +24,7 @@ export default function ConversationsWithAI() {
     </ReadingSection>
     <ReadingSection label="Why work with me">
       <p>I bring the attention of a therapist and the practical experience of a software engineer. I’m interested in both what the tool can do and what happens to your thinking when you use it.</p>
-      <p>The focus here is working with AI. For a therapeutic session, you can explore my <Link href="/human-work">therapy and bodywork practice</Link>.</p>
+      <p>The focus here is working with AI. For a therapeutic session, you can explore <Link href="/">how I work with Hush in therapy</Link>.</p>
     </ReadingSection>
     <ReadingSection label="A free pilot">
       <p>Conversations with AI is currently free of charge as a pilot study. I’m developing a product centred on people’s actual needs, judgement and experience, and these sessions will help shape that work.</p>
