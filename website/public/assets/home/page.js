@@ -26,7 +26,7 @@ const caps=[...document.querySelectorAll('.caps h2')],SKY=[.12,.38,.62,.92,0];le
 function step(i,mute){if(i==now)return;now=i;const c=Math.max(0,i);caps.forEach((e,j)=>{e.classList.toggle('on',j==c);e.classList.toggle('gone',j<c)});Phone.step(i,mute)}
 
 // ---------- sound: wind and water made from noise, off until asked for
-const Snd=(()=>{let c,g,f1,f2,on=false;return{get on(){return on},toggle(){if(!c){c=new(window.AudioContext||webkitAudioContext)();const n=c.sampleRate*6,b=c.createBuffer(2,n,c.sampleRate);for(let j=0;j<2;j++){const d=b.getChannelData(j);let l=0;for(let i=0;i<n;i++){l=l*.985+(Math.random()*2-1)*.09;d[i]=l}for(let i=0;i<9000;i++){const m=i/9000;d[i]=d[i]*m+d[n-9000+i]*(1-m)}}
+const Snd=(()=>{let c,g,f1,f2,on=false;return{get on(){return on},toggle(){if(!c){c=Ear.add(new(window.AudioContext||webkitAudioContext)());const n=c.sampleRate*6,b=c.createBuffer(2,n,c.sampleRate);for(let j=0;j<2;j++){const d=b.getChannelData(j);let l=0;for(let i=0;i<n;i++){l=l*.985+(Math.random()*2-1)*.09;d[i]=l}for(let i=0;i<9000;i++){const m=i/9000;d[i]=d[i]*m+d[n-9000+i]*(1-m)}}
   const s=c.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=6-9000/c.sampleRate;f1=c.createBiquadFilter();f1.type='lowpass';f1.frequency.value=400;f2=c.createBiquadFilter();f2.type='peaking';f2.gain.value=9;f2.Q.value=1.2;const w=c.createGain(),o=c.createOscillator(),og=c.createGain();o.frequency.value=.11;og.gain.value=.35;w.gain.value=.65;o.connect(og).connect(w.gain);o.start();g=c.createGain();g.gain.value=0;s.connect(f1).connect(f2).connect(w).connect(g).connect(c.destination);s.start()}
   on=!on;c.resume();g.gain.setTargetAtTime(on?.8:0,c.currentTime,.3)},
  set(v,calm,duck){if(!on)return;const t=c.currentTime;f1.frequency.setTargetAtTime(260+v*1900,t,.12);f2.frequency.setTargetAtTime(300+v*1100,t,.12);g.gain.setTargetAtTime((.35+v*1.1)*(1-calm*.85)*(duck?.15:1),t,.2)},
@@ -42,7 +42,7 @@ const Say=(()=>{let on=false,cur=-1,done=-1,src=null,g=null,end=0;
   src=c.createBufferSource();g=c.createGain();src.buffer=b;src.connect(g).connect(c.destination);src.start();end=c.currentTime+b.duration;cur=done=i}}})();
 // One switch for everything you hear: the wind and water, Rick in the tunnel, and Hush in the app.
 // With the sound on the tunnel is longer, so there is time to speak. It only changes near the top, where nothing jumps.
-function hear(v){if(scrollY<vh*.5){B.classList.toggle('heard',v);layout()}if(v!=Snd.on)Snd.toggle();Say.set(v);Phone.voice(v);$('snd').setAttribute('aria-pressed',v);$('snd').textContent=v?'Sound on':'Sound';$('listen').setAttribute('aria-pressed',v);$('listen').lastChild.textContent=v?'Sound on. Scroll down.':'Listen as you go'}
+function hear(v){Ear.want('page',v);if(scrollY<vh*.5){B.classList.toggle('heard',v);layout()}if(v!=Snd.on)Snd.toggle();Say.set(v);Phone.voice(v);$('snd').setAttribute('aria-pressed',v);$('snd').textContent=v?'Sound on':'Sound';$('listen').setAttribute('aria-pressed',v);$('listen').lastChild.textContent=v?'Sound on. Scroll down.':'Listen as you go'}
 $('snd').onclick=$('listen').onclick=()=>hear(!Snd.on);
 addEventListener('visibilitychange',()=>{if(document.hidden)Say.stop()});
 
