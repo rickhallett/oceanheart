@@ -20,7 +20,7 @@ The page talks to three addresses only: `GET /api/availability`, `POST /api/book
 
 ## On Vercel
 
-The project's root directory is `booking`. It needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `BOOKING_SECRET` (32 characters or more) and `BOOKING_ORIGIN` (such as `https://book.example.com`). Without them the page says something went wrong and books nothing. Pages are marked `noindex`.
+It runs as the Vercel project `oceanheart-booking`, at https://oceanheart-booking.vercel.app, and is not linked from the site. Deploy from this folder with `vercel deploy --prod`; pushing to GitHub does not deploy it. It needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `BOOKING_SECRET` (32 characters or more) and `BOOKING_ORIGIN` (such as `https://book.example.com`). Without them the page says something went wrong and books nothing. Pages are marked `noindex`.
 
 ## Worth knowing
 
@@ -28,5 +28,5 @@ The project's root directory is `booking`. It needs `GOOGLE_CLIENT_ID`, `GOOGLE_
 - Visitors only ever receive free times, never what is in the calendar.
 - An event's id comes from its start time, so Google refuses a second booking of the same slot. Google says it can't promise to catch every clash made at the same instant.
 - Cancelling uses a signed link in the invitation. If a guest only declines in their own calendar, the time stays taken.
-- At most three bookings a day, and ten new ones in 24 hours. Add a Vercel Firewall rate limit before linking the page from the site.
+- At most three bookings a day, and ten new ones in 24 hours. A Vercel Firewall rule allows 30 requests to `/api` a minute from one address.
 - Two different times on one day booked at the same instant could take a day to four.

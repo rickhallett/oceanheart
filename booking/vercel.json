@@ -4,6 +4,7 @@
   "buildCommand": null,
   "installCommand": null,
   "outputDirectory": "public",
+  "regions": ["lhr1"],
   "headers": [
     {
       "source": "/(.*)",
