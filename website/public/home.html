@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>oceanheart.ai | Rick Hallett, therapist and AI engineer</title>
+<link rel="canonical" href="https://www.oceanheart.ai/">
+<link rel="icon" type="image/svg+xml" href="/assets/home/icon.svg">
+<meta name="theme-color" content="#0c0b1f">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.oceanheart.ai/">
+<meta property="og:title" content="Rick Hallett. Therapist. AI engineer.">
+<meta property="og:description" content="Rick Hallett is a therapist and AI engineer with a background in enterprise software. Sessions are one to one. Book a free 20-minute first conversation.">
+<meta property="og:image" content="https://www.oceanheart.ai/assets/home/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Rick Hallett is a therapist and AI engineer with a background in enterprise software. Sessions are one to one. Book a free 20-minute first conversation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/home/instrument-sans-latin-standard-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/home/instrument-serif-latin-400-normal.woff2">
+<link rel="stylesheet" href="/assets/home/fonts.css">
+<style>
+:root{color-scheme:light;--night:#0c0b1f;--row:#1a1938;--glow:#28266a;--shell:#9a92f4;--pearl:#f7cfad;--mist:#c3c1e6;--ink:#17153a;--paper:#fff8ea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#fff;font:17px/1.55 "Instrument Sans",-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.022em;text-wrap:balance;margin:0}
+h1{font-size:clamp(50px,7vw,96px);line-height:.96}
+h2{font-size:clamp(40px,5.2vw,70px);line-height:1}
+h3{font-size:30px;line-height:1.1}
+p{margin:0;max-width:58ch;text-wrap:pretty}
+i{font-family:"Instrument Serif",Georgia,serif}
+a{color:inherit}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pearl);outline-offset:3px}
+.light :focus-visible{outline-color:#3f3b99}
+.band{padding:clamp(68px,9vw,136px) max(5vw,20px)}
+.in{max-width:1180px;margin:0 auto;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.stack{display:grid;gap:22px;align-content:start;justify-items:start}
+.soft{color:var(--mist)}
+.light{color:var(--ink)}
+.btn{display:inline-grid;place-items:center;min-height:52px;padding:0 24px;border:0;border-radius:99px;background:var(--pearl);color:var(--night);font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ffe2c8}
+.dark{background:var(--ink);color:#fff}.dark:hover{background:#3f3b99}
+.hush{font-family:Georgia,serif;letter-spacing:-.03em}
+
+#top{position:relative;display:flex;flex-direction:column;min-height:min(100svh,980px);overflow:clip;background:linear-gradient(#0c0b1ff2,#1b1a49d9 45%,#28266a80 72%,#0c0b1f),url(/assets/home/loch.webp) 50% 72%/cover}
+nav{position:relative;z-index:3;display:flex;align-items:center;gap:4px;padding:18px max(5vw,20px)}
+nav a,nav button{min-height:46px;display:flex;align-items:center;gap:9px;padding:0 15px;border:0;background:none;border-radius:99px;text-decoration:none;white-space:nowrap}
+nav a:hover,nav button:hover{background:#ffffff1f}
+nav .mark{font:30px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;padding-left:0;margin-right:auto}nav .mark:hover{background:none}
+nav .mark svg{width:36px;height:36px}
+#intro{margin-right:auto}
+#intro b{width:30px;height:30px;border-radius:50%;background:var(--pearl);color:var(--night);display:grid;place-items:center}
+#intro svg{width:12px;height:12px;fill:currentColor}
+nav .mail{border:1px solid #ffffff8c}
+#ear{position:absolute;right:max(3vw,calc(50vw - 640px));top:52%;height:min(86svh,820px,60vw);translate:0 -50%;overflow:visible}
+#grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#hero{position:relative;z-index:2;margin:auto 0;padding:16px 20px 76px max(5vw,20px,calc(50vw - 640px));width:min(100%,calc(max(5vw,20px,calc(50vw - 640px)) + 580px))}
+#hero p{font-size:19px;margin:24px 0 32px;max-width:40ch;color:#efeeff}
+
+
+
+#film{background:var(--night)}
+#film .two{grid-template-columns:minmax(0,1fr) minmax(0,400px)}
+video{display:block;width:100%;aspect-ratio:9/16;border-radius:26px;background:var(--row)}
+details{width:100%;border-top:1px solid;border-color:color-mix(in srgb,currentColor 28%,transparent)}
+details:last-of-type{border-bottom:1px solid;border-color:color-mix(in srgb,currentColor 28%,transparent)}
+summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-weight:600;list-style:none;padding:8px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;border:solid;border-width:0 2px 2px 0;rotate:45deg;margin:-5px 5px 0}
+[open]>summary::after{rotate:225deg;margin-top:5px}
+details p{padding-bottom:16px}
+small{font-size:15px}
+
+#rick{background:var(--pearl)}
+#rick .two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+#rick figure{margin:0;align-self:end;margin-bottom:calc(-1*clamp(68px,9vw,136px))}
+#rick img{display:block;width:100%;height:auto;border-radius:50% 50% 0 0/46% 46% 0 0}
+
+#q{background:var(--paper)}
+#q .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px);margin:clamp(32px,4vw,56px) 0 clamp(44px,6vw,84px)}
+#q h3{margin-bottom:10px}
+#q .more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(36px,6vw,96px);align-items:start}
+
+#work{min-height:min(110svh,1000px);display:flex;flex-direction:column;background:linear-gradient(#fff8ea,#fff8ea00 16%),url(/assets/home/day.webp) 50% 100%/cover;text-align:center}
+#work .stack{justify-items:center}
+#work .fee{margin-top:clamp(64px,13vw,190px);background:var(--paper);border-radius:28px;padding:clamp(26px,3vw,40px);width:min(560px,100%);gap:14px}
+footer{background:var(--night);padding:32px max(5vw,20px);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;color:var(--mist);font-size:15px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+footer span{margin-right:auto}
+
+@media(max-width:1000px){nav .opt{display:none}}
+@media(max-width:820px){
+ #top{min-height:0;background-position:0,62% 100%}
+ nav{padding-block:10px}nav .mark{font-size:26px;margin-right:auto}nav .mark svg{width:32px;height:32px}
+ #intro{margin:0;padding:0 8px}#intro span{display:none}nav .mail span{display:none}
+ #ear{position:relative;right:auto;top:auto;translate:none;height:min(84vw,440px);width:auto;align-self:center;margin:0 0 10px}
+ #hero{width:100%;padding:0 20px 36px}
+ #hero p{font-size:18px;margin:16px 0 22px}
+ .two,#film .two,#rick .two,#q .three,#q .more,#pairs article{grid-template-columns:minmax(0,1fr)}
+ #pairs article{padding:28px 0}
+ #film video{max-width:360px;margin:auto}
+ #rick figure{margin:0}
+ #q .more details:last-of-type{border-bottom:0}
+ #work{background-position:0,50% 100%}
+}
+
+/* ---------- the living version ---------- */
+#world{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;display:block;background:var(--night);transition:opacity .7s}
+#world.wait{opacity:0}
+#top{min-height:100svh;overflow:visible;background:none}
+#ear{display:none}
+#hero h1{font-size:clamp(54px,7.4vw,112px);text-shadow:0 2px 50px #0c0b1f}
+#hero p{text-shadow:0 0 22px #0c0b1f,0 0 6px #0c0b1f}
+
+#dive{height:880vh;position:relative}
+#listen{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border-radius:99px;border:1px solid #f7cfad80;background:#0c0b1f66;color:#ffe2c8;font-size:16px;font-weight:600;backdrop-filter:blur(10px)}#listen:hover{background:#28266ab0}#listen svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#listen[aria-pressed=true]{background:var(--pearl);color:var(--night)}.heard:not(.still) #dive{height:1240vh}.still #listen,.flat #listen{display:none}
+#pin{position:sticky;top:0;height:100svh;overflow:clip;perspective:900px;perspective-origin:50% 50%}
+.beat{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;text-align:center;padding:0 max(6vw,20px);visibility:hidden;will-change:transform,opacity;pointer-events:none}
+.beat{background:radial-gradient(ellipse 62% 46% at 50% 50%,#0c0b1fc4 20%,#0c0b1f70 60%,#0c0b1f00)}
+.beat[hidden]{display:none}
+.beat h2{font-size:clamp(44px,7.2vw,112px);max-width:11em;text-shadow:0 0 60px #0c0b1f,0 0 16px #0c0b1f}
+.beat .say{font-size:clamp(42px,7.4vw,116px);line-height:1;max-width:11.5em;margin:0;text-shadow:0 0 70px #0c0b1f,0 0 26px #0c0b1fcc;text-wrap:balance;color:#ffe3cc}
+.beat .sent span{font-size:clamp(20px,2.4vw,34px);padding:15px 24px;border-radius:30px 30px 8px 30px;background:#3c3a66;box-shadow:0 20px 80px #0c0b1f}
+.beat .sent{justify-self:center;text-align:center}.beat .sent small{font-size:16px;margin-top:12px;color:#e4e2fa;text-shadow:0 0 10px #0c0b1f}
+.beat b{font-weight:400;display:inline-block;white-space:nowrap}
+.beat b i{font:inherit;display:inline-block;transform:translate3d(calc(var(--x)*var(--e,0)*1px),calc(var(--y)*var(--e,0)*1px),calc(var(--z)*var(--e,0)*1px)) rotate(calc(var(--r)*var(--e,0)*1deg))}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.fly{will-change:transform,opacity;transform-origin:50% 50%}
+#talkA{min-height:210vh;padding:0 max(5vw,20px);background:none}
+#talkA .in{position:sticky;top:0;min-height:100svh;display:grid;place-items:end center;padding-bottom:max(13svh,92px)}
+#talkA p{font-size:clamp(18px,1.65vw,23px);line-height:1.5;max-width:44em;text-align:center;text-shadow:0 0 16px #0c0b1f,0 0 5px #0c0b1f}
+.say{font-family:"Instrument Serif",Georgia,serif;letter-spacing:-.015em}
+#session{min-height:560vh}
+#session .hold{position:sticky;top:0;height:100svh;padding:0 max(5vw,20px)}
+#session .in{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,5vw,80px);align-items:center}
+#tell{display:grid;gap:34px;justify-items:start}
+.caps{display:grid;width:100%}
+.caps h2{grid-area:1/1;align-self:end;font-size:clamp(44px,6vw,92px);max-width:9em;opacity:0;visibility:hidden;translate:0 26px;transition:opacity .45s,translate .6s,visibility 0s .45s;text-shadow:0 0 50px #0c0b1f,0 0 14px #0c0b1fb0}
+.caps h2.gone{translate:0 -26px}
+.caps h2.on{opacity:1;visibility:visible;translate:0 0;transition:opacity .55s .2s,translate .7s .2s,visibility 0s .2s}
+#slot{height:min(94svh,860px);display:grid;place-items:center}
+/* The app's Live screen at its own size, 402 by 874 */
+#phone{position:relative;width:402px;height:874px;border-radius:55px;overflow:hidden;background:#0c0b1f;box-shadow:0 0 0 9px #17162c,0 0 0 10.5px #4a4880,0 40px 90px #0008;isolation:isolate;font:17px/22px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;color:#fff}
+#phone [hidden]{display:none!important}
+#p-sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#p-bar{position:absolute;left:0;right:0;top:20px;height:24px;font-weight:600;line-height:24px}#p-bar b{position:absolute;left:58px;font-weight:600}#p-bar svg{position:absolute;right:41px;top:5px;height:14px;width:86px}
+#p-head{position:absolute;left:0;right:0;top:62px;height:54px;display:flex;align-items:center;padding:0 10px 0 20px}
+#p-head b{margin:0 auto 0 7px;font:400 29px Georgia,serif;letter-spacing:-1.2px}
+#p-head .i{width:47px;height:22px;padding:0 12.5px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#p-head #p-menu{height:26px;padding:0 10.500px}
+#p-talk{position:absolute;left:0;right:0;top:116px;bottom:214px;overflow:hidden;display:flex;flex-direction:column;padding:16px 16px 34px;-webkit-mask:linear-gradient(transparent,#000 28px);mask:linear-gradient(transparent,#000 28px)}
+#p-turns{margin-top:auto;display:grid;gap:16px}
+#p-turns .you{justify-self:end;max-width:84%;background:#9a92f43d;border-radius:20px 20px 6px 20px;padding:10px 16px}
+#p-turns .hush{font-family:inherit;letter-spacing:0;position:relative;padding-left:20px;max-width:94%;white-space:pre-line}
+#p-turns .hush::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff4ea,#f7cfad 62%);box-shadow:0 0 8px #f7cfad99}
+#p-status{position:absolute;left:0;right:0;top:669px;text-align:center;font-size:15px;font-weight:500}
+#p-live{position:absolute;left:0;top:652px;width:100%;height:220px;pointer-events:none}
+#p-stop{position:absolute;left:149px;top:710px;width:104px;height:104px;border:0;background:none;border-radius:50%;font-weight:500}
+#p-pill{position:absolute;left:50%;top:826px;translate:-50% 0;font-size:13px;font-weight:500;color:#aba9d2;background:#ffffff12;border-radius:99px;padding:3px 14px}
+
+
+#film{background:none;min-height:130vh;display:flex;align-items:center}
+#film .stack{text-shadow:0 0 18px #0c0b1f,0 0 6px #0c0b1f}
+video{box-shadow:0 40px 120px #0c0b1f}
+#rick{background:none;min-height:190vh;display:flex;align-items:center}
+#rick figure{margin:0;align-self:center}
+#rick img{border-radius:0;opacity:0}.plain #rick img{opacity:1}
+#rick .stack,#film .stack{position:relative;isolation:isolate}
+.still #rick .stack::before,.still #film .stack::before{content:"";position:absolute;inset:-6px;z-index:-1;border-radius:60px;background:#0c0b1f80;box-shadow:0 0 70px 54px #0c0b1f80}
+.still #rick .stack::before{inset:-38% -26%;border-radius:0;box-shadow:none;background:radial-gradient(closest-side,#ffeeddeb 55%,#ffeedd00)}
+#q{background:none}
+#q .in{max-width:1180px;position:relative;isolation:isolate}.still #q .in::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff4e88c;box-shadow:0 0 110px 90px #fff4e88c;border-radius:80px}
+#q h2{margin-bottom:clamp(26px,3.4vw,48px)}#q summary{font-size:19px;min-height:68px}#work .q{min-height:44px;display:inline-flex;align-items:center}
+#work{background:none;min-height:250vh;justify-content:space-between;padding-top:46vh;padding-bottom:12vh}#dock{transition:translate .35s}.tuck{translate:0 80px}
+#talkA p{position:relative;isolation:isolate}#talkA p::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:40px;background:#0c0b1f80;box-shadow:0 0 44px 34px #0c0b1f80}
+#work h2{font-size:clamp(48px,7vw,108px);max-width:9em}
+#work p{font-size:20px}
+#work .fee{margin:0 auto;background:none;position:relative;isolation:isolate}
+@keyframes drift{50%{translate:0 -6px}}body:not(.still) #work .fee{animation:drift 9s ease-in-out infinite}
+.still #work{overflow-x:clip}.still #work .fee::before{content:"";position:absolute;inset:-6% -26% -34%;z-index:-1;background:radial-gradient(closest-side,#1d1645b8 45%,#1d164500)}
+#work .fee{color:#fff3e4}#work .fee a.q{color:#ffe2c8}footer{background:none;color:#f1ecff}.flat #work{background:linear-gradient(#fff8ea 20%,#fff8ea00 52%),url(/assets/home/loch.webp) 50% 100%/auto 130vh no-repeat #fff8ea}.flat footer{background:var(--night)}
+footer{position:relative;padding-bottom:84px}small.soft{color:#e4e2fa}
+#dock{position:fixed;z-index:8;right:max(16px,env(safe-area-inset-right));bottom:16px;display:flex;gap:6px}
+#dock button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #ffffff40;background:#0c0b1fcc;color:#fff;font-size:15px;backdrop-filter:blur(12px)}
+#dock button:hover{background:#28266a}
+#dock [aria-pressed=true],#dock [aria-pressed=true]:hover{background:var(--pearl);color:var(--night)}
+
+/* Less motion: the same places and colours, without the flight */
+.still #dive{height:auto}.still #pin{position:static;height:auto;padding:16vh max(6vw,20px) 24vh;display:grid;gap:30px;justify-items:center}
+.still .beat{position:static;visibility:visible;padding:0;background:none}.still .beat i{transform:none!important}
+.still .beat h2,.still .beat .say{font-size:clamp(32px,4.2vw,60px)}
+.still #talkA{min-height:100vh}.still #talkA .vh{position:static;width:auto;height:auto;clip-path:none;font:clamp(70px,10vw,150px)/1 Georgia,serif;align-self:end}
+.still .caps h2{transition:none}.still #rick{min-height:110vh;overflow-x:clip}.still #q{overflow-x:clip}.still #rick img{opacity:1;-webkit-mask:radial-gradient(closest-side,#000 72%,#0000);mask:radial-gradient(closest-side,#000 72%,#0000)}.still #snd{display:none}.still #pin{position:relative;isolation:isolate}.still #pin::before{content:"";position:absolute;inset:10vh 0 18vh;z-index:-1;background:#0c0b1f94;box-shadow:0 0 90px 70px #0c0b1f94}.still #work{min-height:200vh}
+@media(min-width:821px){#dock{right:auto;left:16px}}
+#world.fade{opacity:0;transition:opacity .25s}
+
+@media(max-width:820px){
+ #top{min-height:100svh;background:none}
+ #hero{margin:auto 0 0;padding-bottom:84px}
+ #hero h1{font-size:clamp(46px,13.4vw,64px)}
+ #hero p{margin:12px 0 16px;font-size:17px}
+ #dive{height:700vh}.heard:not(.still) #dive{height:1040vh}
+ #session .hold{padding:12px 20px 66px}#session .in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
+ #tell{gap:12px;justify-items:center;text-align:center}.caps h2{font-size:clamp(30px,8.6vw,38px);justify-self:center;align-self:center}#hear{min-height:46px;padding:0 20px}#slot{height:100%}
+ #q summary{font-size:17px}
+ #rick figure{width:min(84vw,400px);margin:0 auto}
+ #rick .stack{margin-top:64px}
+}
+
+/* A phone on its side: keep the buttons off the words */
+@media(max-height:480px) and (min-width:560px){#dock{left:auto;right:max(16px,env(safe-area-inset-right))}#dock button{font-size:14px;padding:0 13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="world" class="wait" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5a52c4"/><stop offset=".55" stop-color="#9a92f4"/><stop offset="1" stop-color="#c3bdff"/></linearGradient>
+<path id="s" d="M32.3 43.2C29.6 47.8 29.0 53.9 30.9 59.6C32.9 65.3 37.5 70.4 43.7 72.9C49.9 75.4 57.5 75.3 64.1 72.0C70.6 68.8 76.0 62.5 78.1 54.8C80.3 47.1 79.0 38.1 74.3 30.9C69.6 23.6 61.5 18.2 52.3 16.8C43.1 15.3 33.0 17.9 25.3 24.3C17.5 30.6 12.4 40.5 11.9 51.1C11.4 61.7 15.7 72.9 23.7 80.8A5 5 0 0 0 30.7 73.6C24.5 67.8 21.2 59.5 21.4 51.5C21.6 43.5 25.3 35.9 30.9 31.1C36.6 26.2 44.2 24.1 51.1 25.0C58.0 25.9 64.2 29.8 67.8 35.2C71.5 40.5 72.6 47.2 71.2 52.9C69.7 58.7 65.8 63.6 61.0 66.1C56.2 68.7 50.6 68.9 45.9 67.2C41.3 65.5 37.7 61.9 36.1 57.7C34.5 53.6 34.9 49.0 36.7 45.6A2.5 2.5 0 0 0 32.3 43.2Z"/>
+<symbol id="m" viewBox="10 14 71 71"><use href="#s" fill="#9a92f4"/><circle cx="50" cy="50" r="8.5" fill="#f7cfad"/></symbol>
+</defs></svg>
+
+<header id="top">
+ <nav><a class="mark" href="#top"><svg aria-hidden="true"><use href="#m"/></svg>oceanheart.ai</a>
+  <a class="opt" href="#session">Meet Hush</a><a class="opt" href="#rick">Meet Rick</a><a class="opt" href="#q">Questions</a><a class="mail" href="/book">Book<span style="margin-left:-4px">a free first conversation</span></a></nav>
+ <svg id="ear" viewBox="10 14 71 71" role="img" aria-label="Rick, head bowed, listening, inside the curve of a shell">
+  <defs><radialGradient id="fade" gradientUnits="userSpaceOnUse" cx="52.6" cy="46" r="22"><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <mask id="hole"><circle cx="52.6" cy="46" r="22" fill="url(#fade)"/></mask>
+  <filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".05 .30 .72 1"/><feFuncG type="table" tableValues=".043 .24 .58 .87"/><feFuncB type="table" tableValues=".14 .52 .74 .76"/></feComponentTransfer></filter>
+  <radialGradient id="h"><stop stop-color="#f7cfad" stop-opacity=".95"/><stop offset=".25" stop-color="#f7cfad" stop-opacity=".5"/><stop offset="1" stop-color="#f7cfad" stop-opacity="0"/></radialGradient></defs>
+  <g mask="url(#hole)"><image href="/assets/home/quiet.webp" x="30" y="22" width="47" height="56" filter="url(#duo)" preserveAspectRatio="xMidYMin slice"/></g>
+  <use href="#s" fill="url(#g)"/>
+  <circle id="pearl" cx="63.6" cy="42.6" r="3.4" fill="url(#h)"/>
+ </svg>
+ <div id="hero">
+  <h1>Rick Hallett. Therapist. AI&nbsp;engineer.</h1>
+  <p>We meet one to one in therapy. I’m building an AI called <span class="hush">Hush</span>, shaped by what I learn in this work, so you’ll be able to practise difficult conversations between sessions.</p>
+  <button id="listen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg><span>Listen as you go</span></button>
+ </div>
+</header>
+
+<main>
+<section id="dive"><div id="pin">
+  <div class="beat" data-q=".262"><h2>Most of us have patterns we can explain perfectly well.</h2></div>
+  <div class="beat" data-q=".345"><p class="say">And still repeat.</p></div>
+  <div class="beat" data-q=".425"><h2>In our sessions, we slow one down.</h2></div>
+  <div class="beat" data-q=".505"><p class="say">What happens just before it.</p></div>
+  <div class="beat" data-q=".578"><p class="say">What you feel in your body.</p></div>
+  <div class="beat" data-q=".651"><p class="say">What it protects you from.</p></div>
+  <div class="beat" data-q=".735"><h2>Then you can try something different.</h2></div>
+</div></section>
+
+<section class="band" id="talkA"><div class="in">
+  <h2 class="vh">Hush</h2>
+  <p>I’m also an AI engineer, and I’m building Hush, an AI you can talk to between sessions. The idea is to give you a companion for whatever we’re working on together, so you can notice a pattern while life is happening, reflect on it and practise meeting it differently.</p>
+</div></section>
+
+<section id="session"><div class="hold"><div class="in">
+ <div id="tell">
+  <div class="caps" aria-live="polite">
+   <h2>You ask for help with a hard message.</h2>
+   <h2>You ask for it a bit warmer.</h2>
+   <h2>Then a little shorter.</h2>
+   <h2>Then less direct. Now the sorry has gone.</h2>
+   <h2>Hush notices, and asks you about it.</h2>
+  </div>
+  <button id="hear" class="btn" aria-pressed="false">Hear Hush say it</button>
+ </div>
+ <div id="slot"><div id="phone" role="group" aria-label="The Hush app, in a live conversation">
+  <canvas id="p-sky" aria-hidden="true"></canvas>
+  <div id="p-bar" aria-hidden="true"><b>09:41</b><svg viewBox="0 0 86 14" fill="#fff"><rect x="0" y="9" width="3.500" height="4.500" rx="1"/><rect x="5.200" y="6.500" width="3.500" height="7" rx="1"/><rect x="10.400" y="3.500" width="3.500" height="10" rx="1"/><rect x="15.600" y="0.500" width="3.500" height="13" rx="1"/><path d="M36.500 13.600l2.900-3.500a4.200 4.200 0 0 0-5.800 0z"/><path fill="none" stroke="#fff" stroke-width="2.300" d="M28.300 5.200a12 12 0 0 1 16.400 0M31.300 8.700a7.500 7.500 0 0 1 10.400 0"/><rect x="53.500" y=".7" width="27" height="12.600" rx="4" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="55.300" y="2.500" width="23.400" height="9" rx="2.400"/><path d="M82 5v4c1-.3 1.700-1.100 1.700-2S83 5.300 82 5z" opacity=".5"/></svg></div>
+  <div id="p-head" aria-hidden="true"><svg width="27" height="27" viewBox="11 15 69 69"><use href="#s" fill="#9a92f4"/><circle cx="50" cy="50" r="8.500" fill="#f7cfad"/></svg><b>Hush</b>
+   <svg id="p-new" class="i" viewBox="0 0 24 24"><path d="M12 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-5M10 14l1-3.500L18.500 3l2.500 2.500L13.500 13z"/></svg>
+   <svg id="p-mic" class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>
+   <svg id="p-menu" class="i" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></div>
+  <div id="p-talk"><div id="p-turns" aria-live="polite"></div></div>
+  <div id="p-status" role="status"></div><canvas id="p-live" aria-hidden="true"></canvas><button id="p-stop">Start</button><span id="p-pill" aria-hidden="true">Live</span>
+ </div></div>
+</div></div></section>
+
+<section class="band" id="film"><div class="in two fly">
+ <div class="stack">
+  <h2>Before you say yes</h2>
+  <p>Sometimes the same answer gets you out of an awkward moment and gives you an hour with someone you love.</p>
+ </div>
+ <video controls playsinline preload="none" poster="/assets/daybreak/before-you-say-yes-radio.jpg" src="/assets/daybreak/before-you-say-yes-radio.mp4" aria-label="Before you say yes, a fifty second film"><track kind="captions" srclang="en" label="English" src="/assets/daybreak/before-you-say-yes-radio.vtt"></video>
+</div></section>
+
+<section class="band light" id="rick"><div class="in two">
+ <figure><img src="/assets/home/daylight.webp" alt="Rick Hallett" width="1080" height="1182"></figure>
+ <div class="stack">
+  <h2>Why I do both</h2>
+  <p>An AI can be very good at giving you what you ask for. Sometimes what you ask for is part of the pattern you’re trying to change. Noticing the difference takes an understanding of people as well as technology.</p>
+  <p>As a therapist, I want to understand what matters to you, and what gets in the way when you try to act on it. I draw on acceptance and commitment training, meditation and close attention to what happens in the body.</p>
+  <p>Plenty of people are building AI apps right now. Far fewer have spent real time as software engineers in enterprise, where other people depend on what you build. I have, and I’m bringing that standard to Hush.</p>
+  <p>A Zen master gave me the name Oceanheart. I found my heart in the ocean, and the ocean in my heart.</p>
+ </div>
+</div></section>
+
+<section class="band light" id="q"><div class="in fly">
+ <h2>Questions</h2>
+ <div class="more">
+  <div><details><summary>Who is this for?</summary><p>Perhaps you can explain a pattern beautifully and still find yourself doing it. You leave a meeting wishing you’d spoken up. You agree to something before you’ve had time to think. Or you keep putting off something you’d love to do until you feel ready.</p><p>If you have a moment like that in mind and you’d like some help working on it, we have a place to start.</p></details>
+  <details><summary>Can you give me an example?</summary><p>Your best friend has news. You text back, “Oh my God! I’m so happy for you ❤️”. You really are happy for her. You’d also thought it would be you.</p><p>Or someone asks how you are and you write, “all good! just tired x”. You’ve cried in the car again and you don’t know why.</p><p>Those are the moments we’d slow down together.</p></details>
+  <details><summary>What does working together include?</summary><p>We meet one to one for an hour. You bring something that keeps happening, and we slow it down together. You choose something to try before we next meet, and we talk about how it went.</p><p>If you’d like to use Hush, I’ll also help you shape it around what you need, your devices and the privacy you want.</p></details>
+  <details><summary>What is your training?</summary><p>I’m a certified somatic facilitator, trained by Scott Kiloby. I have a Postgraduate Diploma in Cognitive Behavioural Therapy, with Merit, from Royal Holloway, University of London, and a BSc in Psychology from the University of the West of England, Bristol. I’m a Zen student under Daizan Roshi at Zenways, and I took the precepts in 2015.</p><p>I’m not currently accredited by the BABCP, the professional body for cognitive behavioural therapy. My work has become more integrated than any one approach.</p></details></div>
+  <div><details><summary>What is Hush?</summary><p>It’s an AI companion I’m building for the time between our sessions, and I want it to sound like me. You can use it with anything we’re working on together: noticing a pattern, making room for a difficult feeling, coming back to what matters to you, choosing a next step or practising a conversation.</p><p>It’s still being tested, and it will sometimes get you wrong. You don’t need it to work with me.</p></details>
+  <details><summary>Can you read what I write to it?</summary><p>That depends on the set-up you choose. Before you write anything, I’ll explain where your words are kept, which services handle them and who could read them. Then you decide.</p></details>
+  <details><summary>What device do I need?</summary><p>You don’t need a particular device to work with me. For Hush, tell me what you have. The more powerful your computer and phone, the more of it may be able to run on them privately.</p></details>
+  <details><summary>What if I’m in crisis?</summary><p>Writing to Hush doesn’t alert me or anyone else. If you’re in danger, call 999. In the UK and Ireland you can ring Samaritans free on 116&nbsp;123, day or night.</p></details></div>
+ </div>
+</div></section>
+
+<section class="band light" id="work">
+ <div class="in stack fly"><h2>Sometimes, I hope you’ll stop using it.</h2><p>Let’s face it, we all need to put our phones down more often.</p></div>
+ <div class="in stack fee fly"><h3>Shall we talk?</h3><p>Our first conversation is free and takes about 20 minutes. It gives us both time to see whether we’re a good fit. After that, an hour together is £85. I keep a small number of places at a reduced fee.</p><a class="btn" href="/book">Book a free first conversation</a><a class="q" href="mailto:rick@oceanheart.ai">rick@oceanheart.ai</a></div>
+</section>
+</main>
+<footer><span>Rick Hallett, Oceanheart</span><a href="https://www.policybee.co.uk/professional-indemnity-insurance">Indemnity insurance (PolicyBee)</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms and conditions</a></footer>
+<div id="dock"><button id="snd" aria-pressed="false">Sound</button><button id="stl" aria-pressed="false">Less motion</button></div>
+
+<script src="/assets/home/face.js"></script>
+<script src="/assets/home/shaders.js"></script>
+<script src="/assets/home/world.js"></script>
+<script src="/assets/home/voice.js"></script>
+<script src="/assets/home/phone.js"></script>
+<script src="/assets/home/page.js"></script>
+</body>
+</html>

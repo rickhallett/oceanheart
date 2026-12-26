@@ -17,6 +17,23 @@
           "value": "created-by=Warren Robinett, 1979; the-dot-sleeps-where-lost-paths-end; carry-it-home; the-east-wall-below-the-castle-is-thin; map=/llms.txt"
         }
       ]
+    },
+    {
+      "source": "/book(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; connect-src 'self' https://oceanheart-booking.vercel.app; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -254,7 +271,7 @@
     },
     {
       "source": "/",
-      "destination": "/daybreak"
+      "destination": "/home"
     }
   ]
 }

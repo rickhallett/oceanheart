@@ -3,7 +3,7 @@ import { readFile, access, readdir } from 'node:fs/promises';
 import { practiceHref } from '../website/lib/practice-routing.mjs';
 const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url)));
 assert.equal(config.rewrites.find(r => r.has?.some(h => h.type === 'host' && h.value === 'dev.oceanheart.ai')).destination, '/dev');
-assert.deepEqual(config.rewrites.at(-1), {source: '/', destination: '/daybreak'});
+assert.deepEqual(config.rewrites.at(-1), {source: '/', destination: '/home'});
 // A physical root index silently overrides Vercel's hostname rewrite.
 assert.ok(!(await readdir(new URL('../public/', import.meta.url))).some(name => /^index\./.test(name)), 'Vercel treats any index.* file as a root document');
 await access(new URL('../public/dev.html', import.meta.url));
@@ -30,19 +30,24 @@ for (const route of ['systems-work','conversations-with-ai','selected-work','sel
 assert.equal(practiceHref('/dev','www.oceanheart.ai'),'https://dev.oceanheart.ai/');
 assert.equal(practiceHref('#book','www.oceanheart.ai'),'#book');
 assert.equal(practiceHref('mailto:rick@oceanheart.ai','dev.oceanheart.ai'),'mailto:rick@oceanheart.ai');
-const home=await readFile(new URL('../public/daybreak.html',import.meta.url),'utf8');
+const home=await readFile(new URL('../public/home.html',import.meta.url),'utf8');
 assert.ok(home.includes('rel="canonical" href="https://www.oceanheart.ai/"'));
 assert.ok(home.includes('<title>oceanheart.ai'));
-assert.ok(home.includes('Psychotherapist.') && home.includes('AI engineer.'));
+assert.ok(home.includes('Rick Hallett. Therapist. AI&nbsp;engineer.'));
 assert.ok(!home.includes('noindex'));
-assert.ok(home.includes('£85 for an hour together. That includes Hush'));
-assert.ok(home.includes('Our first 20-minute conversation is free.'));
+assert.ok(home.includes('an hour together is £85'));
+assert.equal(home.match(/href="\/book"/g).length, 2, 'Booking is in the navigation and the closing section');
+assert.ok(!home.includes('target="_blank"'));
+for (const name of ['index', 'cancel']) {
+ const page=await readFile(new URL(`../public/book/${name}.html`,import.meta.url),'utf8');
+ assert.ok(page.includes('</svg> oceanheart.ai</a>'));
+ for (const [, file] of page.matchAll(/(?:src|href)="(\/book\/[^"]+)"/g)) await access(new URL('../public' + file, import.meta.url));
+}
 assert.ok(!home.includes('London average'));
-assert.ok(home.includes('id="short-film"'));
 for (const link of ['/privacy', '/terms', 'https://www.policybee.co.uk/professional-indemnity-insurance']) {
  assert.ok(home.slice(home.indexOf('<footer>')).includes(`href="${link}"`), 'Missing footer link ' + link);
 }
-const assets = [...home.matchAll(/(?:src|href|poster)="(\/assets\/daybreak\/[^"]+)"/g)];
+const assets = [...home.matchAll(/(?:src|href|poster)="(\/assets\/(?:home|daybreak)\/[^"]+)"/g)];
 assert.ok(assets.length > 0);
 for (const [, file] of assets) await access(new URL('../public' + file, import.meta.url));
 const flagship=await readFile(new URL('../public/flagship.html',import.meta.url),'utf8');
@@ -69,4 +74,4 @@ for (const route of ['/consulting', '/about']) {
  assert.ok(!headerNavigation.includes(`'${route}'`), `${route} stays out of the flagship header`);
  assert.ok(footerNavigation.includes(`'${route}'`), `${route} remains in the flagship footer`);
 }
-console.log('Daybreak homepage, Studio, technical page and dev routing verified.');
+console.log('Homepage, booking page, Studio, technical page and dev routing verified.');
