@@ -18,7 +18,12 @@ function render(){
 
 
 // ---- voice
-async function sound(){if(!ctx)try{ctx=new(window.AudioContext||webkitAudioContext)();node=ctx.createAnalyser();node.fftSize=1024;node.connect(ctx.destination)}catch(e){return}
+// An iPhone's silent switch mutes sound made in the page unless the page says it is playing something on purpose.
+// It also pauses that sound for a call, a locked screen or another app, so wake it on return or the next touch.
+const Ear=window.Ear=(()=>{const on=new Set(),all=[];const wake=()=>{if(on.size&&!document.hidden)for(const c of all)if(c.state!='running')c.resume().catch(()=>{})};
+ for(const e of['visibilitychange','touchend','click'])document.addEventListener(e,wake,{passive:true});addEventListener('pageshow',wake);
+ return{add(c){all.push(c);return c},want(who,v){on[v?'add':'delete'](who);try{if(navigator.audioSession)navigator.audioSession.type=on.size?'playback':'auto'}catch(e){}}}})();
+async function sound(){if(!ctx)try{ctx=Ear.add(new(window.AudioContext||webkitAudioContext)());node=ctx.createAnalyser();node.fftSize=1024;node.connect(ctx.destination)}catch(e){return}
  ctx.resume();await Promise.all(Object.entries(VOICE).map(async([n,b])=>{if(clips[n])return;try{const a=Uint8Array.from(atob(b),c=>c.charCodeAt(0));clips[n]=await new Promise((y,x)=>{const p=ctx.decodeAudioData(a.buffer,y,x);p&&p.catch&&p.catch(()=>{})})}catch(e){}}))}
 const hush=()=>{if(src){try{src.stop()}catch(e){}src=null}};
 function speak(n,secs){return new Promise(r=>{const b=loud&&clips[n];fake=!b||ctx.state!='running';if(!fake){src=ctx.createBufferSource();src.buffer=b;src.connect(node);src.start()}setTimeout(r,(b?b.duration:secs)*1000+120)})}
@@ -33,7 +38,7 @@ async function step(i,mute){if(i==at)return;const on=i==at+1;at=i;const me=halt(
  if(!s.live||mute){s.turns=upto(i);render();return}
  if(!on){s.turns=upto(i);render();if(loud)say(i,me);return}
  s.turns=upto(i-1);render();if(T[i][0]){you=true;await wait(500);if(me!=run)return;you=false}s.turns=upto(i,true);render();await wait(T[i][0]?350:500);if(me!=run)return;s.turns=upto(i);say(i,me)}
-async function voice(on){const me=halt();loud=on;label();if(!on){render();return}s.live=true;s.ready=false;blank();render();await Promise.all([sound(),wait(900)]);if(me!=run)return;s.ready=true;barAt=performance.now();render();if(at>=0)say(at,me)}
+async function voice(on){Ear.want('hush',on);const me=halt();loud=on;label();if(!on){render();return}s.live=true;s.ready=false;blank();render();await Promise.all([sound(),wait(900)]);if(me!=run)return;s.ready=true;barAt=performance.now();render();if(at>=0)say(at,me)}
 function label(){$('hear').textContent=loud?'Turn Hush’s voice off':'Hear Hush say it';$('hear').setAttribute('aria-pressed',loud)}
 $('hear').onclick=()=>voice(!loud);
 $('p-stop').onclick=()=>{if(s.live&&loud){halt();loud=false;s.live=s.ready=false;label();render()}else voice(true)};
