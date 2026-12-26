@@ -28,5 +28,5 @@ It runs as the Vercel project `oceanheart-booking`, at https://oceanheart-bookin
 - Visitors only ever receive free times, never what is in the calendar.
 - An event's id comes from its start time, so Google refuses a second booking of the same slot. Google says it can't promise to catch every clash made at the same instant.
 - Cancelling uses a signed link in the invitation. If a guest only declines in their own calendar, the time stays taken.
-- At most three bookings a day, and ten new ones in 24 hours. A Vercel Firewall rule for 30 requests to `/api` a minute from one address is drafted but not switched on.
+- At most three bookings a day, and ten new ones in 24 hours. A Vercel Firewall rule for 30 requests to `/api` a minute from one address is switched on.
 - Two different times on one day booked at the same instant could take a day to four.
