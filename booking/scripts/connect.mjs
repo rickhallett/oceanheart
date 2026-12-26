@@ -34,6 +34,7 @@ const url = `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams(
   client_id: client.client_id, redirect_uri: redirect, response_type: 'code', scope: SCOPES.join(' '), state,
   code_challenge: createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256',
   access_type: 'offline', prompt: 'consent' })}`;
-execFile('open', ['-a', 'Google Chrome', url]);
+if (process.argv.includes('--print')) console.log(url);
+else execFile('open', ['-a', 'Google Chrome', url]);
 console.log('Waiting for you to say yes to Google in Chrome.');
 setTimeout(() => { console.error('Gave up after ten minutes.'); process.exit(1); }, 600_000).unref();

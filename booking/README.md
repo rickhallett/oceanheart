@@ -15,7 +15,7 @@ The page talks to three addresses only: `GET /api/availability`, `POST /api/book
 
 - `npm run dev` uses a pretend calendar, at http://localhost:4185.
 - `npm test` runs the checks.
-- `npm run connect -- /path/to/client_secret.json` asks Google for permission in Chrome and keeps it in this Mac's Keychain. It needs a "Desktop app" client from a Google Cloud project whose audience is Internal.
+- `npm run connect -- /path/to/client_secret.json` asks Google for permission in Chrome and keeps it in this Mac’s Keychain. Add `--print` to get the address instead. It needs a "Desktop app" client from a Google Cloud project whose audience is Internal.
 - `npm run dev:live` uses the real calendar. Bookings made there are real and send invitations.
 
 ## On Vercel
