@@ -41,7 +41,7 @@ async function step(i,mute){if(i==at)return;const on=i==at+1;at=i;const me=halt(
 async function voice(on){Ear.want('hush',on);const me=halt();loud=on;label();if(!on){render();return}s.live=true;s.ready=false;blank();render();await Promise.all([sound(),wait(900)]);if(me!=run)return;s.ready=true;barAt=performance.now();render();if(at>=0)say(at,me)}
 function label(){$('hear').textContent=loud?'Turn Hush’s voice off':'Hear Hush say it';$('hear').setAttribute('aria-pressed',loud)}
 $('hear').onclick=()=>voice(!loud);
-$('p-stop').onclick=()=>{if(s.live&&loud){halt();loud=false;s.live=s.ready=false;label();render()}else voice(true)};
+$('p-stop').onclick=()=>{if(s.live&&loud){halt();loud=false;Ear.want('hush',false);s.live=s.ready=false;label();render()}else voice(true)};
 window.Phone={step,voice,sound,clip:n=>clips[n],get ctx(){return ctx},quiet(){if(src||s.speaking)halt(),render()},get talking(){return loud&&s.speaking}};
 addEventListener('visibilitychange',()=>{if(document.hidden)Phone.quiet()});
 
