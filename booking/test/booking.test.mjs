@@ -110,6 +110,16 @@ test('web layer: own page only, small forms, no private detail in errors', async
   assert.equal((await post(good, 'x'.repeat(3000))).status, 413);
   assert.equal((await post(good, '{')).status, 400);
   assert.equal((await post(good, f)).status, 201);
+  // The copy of the page on the website may use it too, and nobody else.
+  const site = { origin: 'https://www.oceanheart.ai' };
+  const cross = await post({ ...good, ...site }, JSON.stringify(form('2027-01-07T07:00:00.000Z')));
+  assert.equal(cross.status, 201);
+  assert.equal(cross.headers.get('access-control-allow-origin'), site.origin);
+  assert.equal((await post({ ...good, ...site }, '{')).headers.get('access-control-allow-origin'), site.origin);
+  assert.equal((await h.availability(new Request('https://book.test/api/availability'))).headers.get('access-control-allow-origin'), '*');
+  const ask = (headers) => h.ask(new Request('https://book.test/api/book', { method: 'OPTIONS', headers })).headers;
+  assert.equal(ask(site).get('access-control-allow-origin'), site.origin);
+  for (const origin of ['https://evil.test', 'https://oceanheart.ai.evil.test', 'null']) assert.equal(ask({ origin }).get('access-control-allow-origin'), null);
   const log = console.error; console.error = () => {};
   const broken = handlers(() => { throw new Error('secret detail'); });
   const r = await broken.availability(new Request('https://book.test/api/availability'));

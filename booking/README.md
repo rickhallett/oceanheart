@@ -20,7 +20,7 @@ The page talks to three addresses only: `GET /api/availability`, `POST /api/book
 
 ## On Vercel
 
-It runs as the Vercel project `oceanheart-booking`, at https://oceanheart-booking.vercel.app, and is not linked from the site. Deploy from this folder with `vercel deploy --prod`; pushing to GitHub does not deploy it. It needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `BOOKING_SECRET` (32 characters or more) and `BOOKING_ORIGIN` (such as `https://book.example.com`). Without them the page says something went wrong and books nothing. Pages are marked `noindex`.
+It runs as the Vercel project `oceanheart-booking`, at https://oceanheart-booking.vercel.app, and its pages are also copied to https://www.oceanheart.ai/book by `scripts/add-booking.mjs` when the website is built. Both copies use this project’s `/api`. After changing a page, deploy both. Deploy from this folder with `vercel deploy --prod`; pushing to GitHub does not deploy it. It needs `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `BOOKING_SECRET` (32 characters or more) and `BOOKING_ORIGIN` (such as `https://book.example.com`). Without them the page says something went wrong and books nothing. Pages are marked `noindex`.
 
 ## Worth knowing
 
