@@ -8,6 +8,8 @@ resources/
 
 !website/public/
 !website/public/**
+!booking/public/
+!booking/public/**
 website/node_modules
 website/dist/
 website/.vinext/
