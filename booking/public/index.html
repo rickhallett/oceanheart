@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a first conversation with Rick</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="book.js"></script>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs><path id="s" d="M32.3 43.2C29.6 47.8 29.0 53.9 30.9 59.6C32.9 65.3 37.5 70.4 43.7 72.9C49.9 75.4 57.5 75.3 64.1 72.0C70.6 68.8 76.0 62.5 78.1 54.8C80.3 47.1 79.0 38.1 74.3 30.9C69.6 23.6 61.5 18.2 52.3 16.8C43.1 15.3 33.0 17.9 25.3 24.3C17.5 30.6 12.4 40.5 11.9 51.1C11.4 61.7 15.7 72.9 23.7 80.8A5 5 0 0 0 30.7 73.6C24.5 67.8 21.2 59.5 21.4 51.5C21.6 43.5 25.3 35.9 30.9 31.1C36.6 26.2 44.2 24.1 51.1 25.0C58.0 25.9 64.2 29.8 67.8 35.2C71.5 40.5 72.6 47.2 71.2 52.9C69.7 58.7 65.8 63.6 61.0 66.1C56.2 68.7 50.6 68.9 45.9 67.2C41.3 65.5 37.7 61.9 36.1 57.7C34.5 53.6 34.9 49.0 36.7 45.6A2.5 2.5 0 0 0 32.3 43.2Z"/><symbol id="m" viewBox="10 14 71 71"><use href="#s" class="shape"/><circle cx="50" cy="50" r="8.5" class="pearl"/></symbol></defs></svg>
+<div id="sky" aria-hidden="true"><div></div><div class="noon"></div><div class="mist"></div><div class="dark"></div></div>
+<nav><a href="https://www.oceanheart.ai"><svg aria-hidden="true"><use href="#m"/></svg> oceanheart.ai</a></nav>
+<main>
+<div class="words">
+<h1>Book a first conversation</h1>
+<p>Our first conversation is free and takes about 20 minutes. It gives us both time to see whether we’re a good fit, and I only work with people when I think we are.</p>
+<p>If I think someone else would suit you better, I’ll point you in their direction.</p>
+</div>
+<div id="card">
+<p id="status" role="status">Finding the free times…</p>
+<section class="step" id="pick" hidden>
+<div class="week"><h2 id="month" aria-live="polite"></h2><button id="prev" aria-label="Earlier days"></button><button id="next" aria-label="Later days"></button></div>
+<div id="days"></div>
+<h2 id="dayname" aria-live="polite"></h2>
+<div id="times"></div>
+<p class="note">UK time. We’ll meet on Google Meet, and the link comes with your booking.</p>
+</section>
+<section class="step" id="details" hidden>
+<button class="link" id="back" type="button">Choose another time</button>
+<p class="when" id="when" tabindex="-1"></p>
+<p class="note" id="local" hidden></p>
+<form id="form">
+<label>First name<input id="first" autocomplete="given-name" required maxlength="60"></label>
+<label>Last name<input id="last" autocomplete="family-name" required maxlength="60"></label>
+<label class="wide">Email<input id="email" type="email" autocomplete="email" required maxlength="200"></label>
+<label class="trap" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
+<p class="error wide" id="error" role="alert" hidden></p>
+<button class="btn wide" id="send">Book this time</button>
+</form>
+</section>
+<section class="step" id="done" hidden>
+<h2 id="thanks" tabindex="-1"></h2>
+<p class="when" id="when2"></p>
+<p>An invitation with the Google Meet link is on its way to <b id="to"></b>. It has a link to cancel if you change your mind.</p>
+<p class="note">If you can’t see it in a few minutes, look in your spam folder or write to <a href="mailto:rick@oceanheart.ai">rick@oceanheart.ai</a>.</p>
+</section>
+</div>
+</main>
+</body>
+</html>
