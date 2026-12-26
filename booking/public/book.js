@@ -1,5 +1,5 @@
 // Choosing a time and booking it. The look is in style.css; the hours come from the server.
-import { availability, book } from './api.js';
+import { availability, book } from './server.js';
 
 const $ = (id) => document.getElementById(id);
 const SAY = {

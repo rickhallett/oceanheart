@@ -1,4 +1,4 @@
-import { cancel } from './api.js';
+import { cancel } from './server.js';
 
 const $ = (id) => document.getElementById(id);
 const token = location.hash.slice(1);
