@@ -62,14 +62,14 @@ export function googleCalendar({ clientId, clientSecret, refreshToken, fetch = g
     },
 
     /** Returns false when that id is already used. */
-    async insert({ id, request, email, name, start, end, zone, cancelUrl }) {
+    async insert({ id, request, email, name, note, start, end, zone, cancelUrl }) {
       const { status } = await call('POST', '/calendars/primary/events', {
         query: { conferenceDataVersion: '1', sendUpdates: 'all', fields: 'id' },
         allow: [409],
         body: {
           id,
           summary: 'First conversation with Rick',
-          description: `Our first conversation is free and takes about 20 minutes. There’s no need to prepare anything.\n\nIf you change your mind, you can cancel here: ${cancelUrl}`,
+          description: `Our first conversation is free and takes about 20 minutes. There’s no need to prepare anything.\n\nIf you change your mind, you can cancel here: ${cancelUrl}${note ? `\n\nYour note when you booked: ${note}` : ''}`,
           start: { dateTime: start, timeZone: zone }, end: { dateTime: end, timeZone: zone },
           attendees: [{ email, displayName: name }],
           guestsCanInviteOthers: false, guestsCanModify: false,

@@ -36,6 +36,8 @@
 <label>First name<input id="first" autocomplete="given-name" required maxlength="60"></label>
 <label>Last name<input id="last" autocomplete="family-name" required maxlength="60"></label>
 <label class="wide">Email<input id="email" type="email" autocomplete="email" required maxlength="200"></label>
+<label class="wide" for="note">Anything you’d like me to know? (optional)<textarea id="note" rows="3" maxlength="300" aria-describedby="notehelp"></textarea></label>
+<p class="note wide" id="notehelp">Please leave out sensitive or medical details. We can talk about those when we meet.</p>
 <label class="trap" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
 <p class="error wide" id="error" role="alert" hidden></p>
 <button class="btn wide" id="send">Book this time</button>

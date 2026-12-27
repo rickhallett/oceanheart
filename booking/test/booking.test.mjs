@@ -93,6 +93,15 @@ test('refuses links, markup, bots and bad addresses', async () => {
   await assert.rejects(b.book(null), code('invalid'));
   assert.equal(calendar.events.size, 0);
 });
+test('passes on an optional note, with links and markup taken apart', async () => {
+  const { b, calendar } = setup();
+  const send = async (day, note) => { await b.book(form(`2027-01-${day}T07:00:00.000Z`, { note })); return [...calendar.events.values()].at(-1).note; };
+  assert.equal(await send('06', ' I saw your reel.\nIs the Christmas discount still on, e.g. at 3.30pm? '), 'I saw your reel. Is the Christmas discount still on, e.g. at 3.30pm?');
+  assert.equal(await send('07', undefined), '');
+  assert.equal(await send('08', { a: 1 }), '');
+  assert.equal(await send('09', '<a href="https://evil.com/x">win</a> me@evil.com &lt;b&gt; www\u200b.evil.com'), 'a href="https evil. com/x"win/a me at evil. com and lt;b and gt; www. evil. com');
+  assert.equal((await send('10', 'a'.repeat(900))).length, 300);
+});
 test('stops after ten new bookings in a day', async () => {
   const { b, c } = setup();
   for (let i = 0; i < 10; i++) await b.book(form(`2027-01-${String(6 + i).padStart(2, '0')}T07:00:00.000Z`));
@@ -147,6 +156,9 @@ test('Google layer: what is sent, and failing safe', async () => {
   assert.equal(url.searchParams.get('conferenceDataVersion'), '1');
   assert.equal(body.guestsCanInviteOthers, false);
   assert.ok(!body.summary.includes('A B'));
+  assert.ok(!body.description.includes('Your note'));
+  await g.insert({ id: 'x', note: 'I saw your reel' });
+  assert.ok(JSON.parse(sent.at(-1)[1].body).description.endsWith('Your note when you booked: I saw your reel'));
   reply = () => new Response('{}', { status: 409 });
   assert.equal(await g.insert({ id: 'x' }), false);
   reply = () => new Response('a@b.co', { status: 500 });

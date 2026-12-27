@@ -24,7 +24,7 @@ export function makeBooking({ calendar, secret, origin, rules = RULES, clock = D
   }
 
   async function book(input) {
-    const { start, first, last, email, request } = clean(input);
+    const { start, first, last, email, note, request } = clean(input);
     const state = await diary(clock());
     const open = freeDays(state, rules).some((d) => d.times.some((t) => t.start === start));
 
@@ -38,7 +38,7 @@ export function makeBooking({ calendar, secret, origin, rules = RULES, clock = D
           throw new BookingError(429, 'busy');
         }
         const made = await calendar.insert({
-          id, request, email, name: `${first} ${last}`,
+          id, request, email, note, name: `${first} ${last}`,
           start, end: new Date(Date.parse(start) + rules.length * 60_000).toISOString(),
           zone: rules.zone, cancelUrl: `${origin}/cancel.html#${id}.${sign(id)}`,
         });
@@ -86,5 +86,13 @@ function clean(input) {
   if (email.length > 200 || !/^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\.]{2,}$/.test(email)) bad();
   if (typeof input.start !== 'string' || Number.isNaN(Date.parse(input.start)) || new Date(input.start).toISOString() !== input.start) bad();
   if (typeof input.request !== 'string' || !/^[\w-]{16,64}$/.test(input.request)) bad();
-  return { start: input.start, first: text(input.first, 60), last: text(input.last, 60), email, request: input.request };
+  return { start: input.start, first: text(input.first, 60), last: text(input.last, 60), email, note: plain(input.note), request: input.request };
+}
+
+// The note goes out in Google's invitation, so links and addresses are broken up and markup removed.
+// It never stops a booking.
+function plain(note) {
+  if (typeof note !== 'string') return '';
+  return note.normalize('NFKC').replace(/\s+/g, ' ').replace(/[\p{C}<>]/gu, '').replace(/&/g, ' and ').replace(/:\/+/g, ' ')
+    .replace(/@/g, ' at ').replace(/[.。](?=\p{L}{2,})/gu, '. ').replace(/ +/g, ' ').slice(0, 300).toWellFormed().trim();
 }
