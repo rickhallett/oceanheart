@@ -35,7 +35,7 @@ assert.ok(home.includes('rel="canonical" href="https://www.oceanheart.ai/"'));
 assert.ok(home.includes('<title>oceanheart.ai'));
 assert.ok(home.includes('Rick Hallett. Therapist. AI&nbsp;engineer.'));
 assert.ok(!home.includes('noindex'));
-assert.ok(home.includes('an hour together is £85'));
+assert.ok(home.includes('an hour together is £80'));
 assert.equal(home.match(/href="\/book"/g).length, 2, 'Booking is in the navigation and the closing section');
 assert.ok(!home.includes('target="_blank"'));
 for (const name of ['index', 'cancel']) {
