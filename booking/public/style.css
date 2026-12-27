@@ -9,7 +9,7 @@ h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacin
 h1{font-size:clamp(46px,6.4vw,88px);line-height:.98}
 h2{font-size:32px;line-height:1.1}
 p{margin:0;text-wrap:pretty}a{color:inherit}
-button,input{font:inherit;color:inherit}button{cursor:pointer}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid #3f3b99;outline-offset:2px}
 #sky,#sky div{position:fixed;inset:0;height:100lvh}
 #sky{z-index:-1}
@@ -43,7 +43,7 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(12px,5vw,72p
 .note{font-size:15px;color:var(--soft)}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input{min-height:52px;border:1px solid #17153a80;border-radius:14px;background:#fff;padding:0 14px;font-size:17px;width:100%;font-weight:400}
+input,textarea{min-height:52px;border:1px solid #17153a80;border-radius:14px;background:#fff;padding:0 14px;font-size:17px;width:100%;font-weight:400}
 .wide{grid-column:1/-1}
 .btn{min-height:54px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;padding:0 26px}.btn:hover{background:#3f3b99}
 .link{border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0;justify-self:start}
@@ -55,6 +55,7 @@ input{min-height:52px;border:1px solid #17153a80;border-radius:14px;background:#
 .shape{fill:var(--mark,#9a92f4)}.pearl{fill:var(--pearl)}
 .defs{position:absolute}
 .step{display:grid;gap:20px;align-content:start}#pick{gap:22px}
+textarea{padding:12px 14px;line-height:1.45;resize:vertical;display:block}
 .trap{position:absolute;left:-9999px}
 .error{color:#a3123a;font-weight:600}
 #to{overflow-wrap:anywhere}

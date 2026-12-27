@@ -103,7 +103,7 @@ $('form').onsubmit = async (e) => {
   $('error').hidden = true;
   try {
     const value = (id) => $(id).value.trim();
-    await book({ start: time.start, first: value('first'), last: value('last'), email: value('email'), website: $('website').value, request });
+    await book({ start: time.start, first: value('first'), last: value('last'), email: value('email'), note: value('note'), website: $('website').value, request });
     $('thanks').textContent = `Thank you, ${value('first')}`;
     $('to').textContent = value('email');
     step('done');
