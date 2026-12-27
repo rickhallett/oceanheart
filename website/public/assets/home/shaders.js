@@ -25,9 +25,9 @@ layout(location=0) in vec4 aP;layout(location=1) in vec4 aV;layout(location=2) i
 out vec4 oP;out vec4 oV;
 uniform float uT,uDt,uFT,uTravel,uTube,uSink,uKick,uShock,uPF,uCount,uBirds,uLeave,uWind;
 uniform int uForm;uniform ivec2 uDim;uniform vec3 uCam,uPD,uO,uR,uU,uF;uniform float uScale;
-uniform sampler2D uText,uFace;
+uniform sampler2D uText;
 ${CURVE}
-uniform vec2 uTurn;uniform float uPersp,uNear;
+uniform float uNear;
 // One gull: wings with an elbow and separate flight feathers, a rounded body, a head, a beak and a fanned tail. x right, y up, z forward.
 vec3 bird(vec4 s,float a1,float a2){
  if(s.z<.70){float u=s.x*2.-1.,a=pow(abs(u),.9),q=max(a-.42,0.)/.58,in_=min(a,.42);
@@ -55,9 +55,6 @@ void main(){
   float a=s.y*6.2832+q*30.+uT*.3;g=o+(N*cos(a)+B*sin(a))*r*(.32+.62*sqrt(s.z));flow=true;
  }else if(uForm==3){ // spray over the water
   float L=30.;g=vec3((s.x-.5)*34.+sin(uT*.5+s.w*20.)*.4,.05+pow(s.z,4.)*7.+sin(uT*.8+s.x*40.)*.15,2.-L+L*fract(s.y+uTravel*(.8+.4*s.w)/L));g.x+=sin(g.z*.4+s.w*6.)*.8;float st=(uWind-1.)*.25;if(s.w<st*.6){float fy=fract(s.z-uT*(1.1+.5*s.w));g.y=fy*9.-.5;g.x+=(fy-.5)*5.;}flow=true;
- }else if(uForm==5){ // a head with a front and a back, turning on its own neck
-  vec4 t=texelFetch(uFace,id,0);vec3 h=vec3(t.xy*(1.+t.z*uPersp),t.z)-vec3(.05,0,-.13);h=vec3(h.x*uTurn.y-h.z*uTurn.x,h.y,h.x*uTurn.x+h.z*uTurn.y)+vec3(.05,0,-.13);
-  g=uO+(uR*h.x+uU*h.y+uF*h.z)*uScale;k=60.;c=13.;n=.03;
  }else if(uForm==6){ // the same grains, as birds
   float m=floor(float(gl_VertexID)*uBirds/uCount),e=fract(sin(m*12.9898)*43758.5453),f=fract(e*57.31),h=fract(f*91.7);
   float t=uT*.22+e*.9;vec3 o=vec3(sin(t*1.1+f*2.)*4.+(f-.5)*13.,2.7+sin(t*1.7+e*5.)*.9+(h-.5)*2.4,-9.-h*7.+cos(t)*2.);
@@ -85,7 +82,7 @@ const SIMF=HEAD+`out vec4 o;void main(){o=vec4(0);}`;
 
 const GRAIN=HEAD+`
 layout(location=0) in vec4 aP;layout(location=1) in vec4 aV;layout(location=2) in vec4 aS;
-uniform mat4 uVP,uPVP;uniform vec2 uRes;uniform float uT,uDt,uFT,uMirror,uGain,uBirdG,uTube,uDay,uAlpha,uHeat;uniform int uForm,uPrev;uniform ivec2 uDim;uniform sampler2D uFace,uFaceN;uniform vec2 uTurn;
+uniform mat4 uVP,uPVP;uniform vec2 uRes;uniform float uT,uDt,uFT,uMirror,uBirdG,uTube,uDay,uAlpha,uHeat;uniform int uForm,uPrev;
 out vec4 vC;out vec3 vQ;
 void look(int f,out vec3 c,out float a,out float z,out float add){vec4 s=aS;vec3 sh=vec3(.60,.57,.96),pe=vec3(.97,.81,.68);
  c=mix(sh,pe,step(.72,s.z));a=.5;z=.011;add=1.;
@@ -94,10 +91,6 @@ void look(int f,out vec3 c,out float a,out float z,out float add){vec4 s=aS;vec3
  else if(f==2){a=.38;z=.0032+.006*pow(s.y,5.);}
  else if(f==3){c=mix(c,vec3(1),.3);a=.5*(1.-uDay*.75);z=.007+.018*pow(s.x,12.);}
  else if(f==4){c=mix(pe,vec3(1),s.y*.25);a=.05+.35*pow(.5+.5*sin(uT*1.7+s.x*80.),30.);z=.014;}
- else if(f==5){int id=gl_InstanceID;float w=texelFetch(uFace,ivec2(id%uDim.x,id/uDim.x),0).w;c=vec3(mod(w,256.),mod(floor(w/256.),256.),floor(w/65536.))/255.;
-  vec4 nn=texelFetch(uFaceN,ivec2(id%uDim.x,id/uDim.x),0);vec3 n=vec3(nn.x*uTurn.y+nn.z*uTurn.x,nn.y,nn.z*uTurn.y-nn.x*uTurn.x); // sunrise from the right, cool sky from the left
-  c*=.70+.46*max(dot(n,normalize(vec3(.55,.45,.70))),0.);c+=vec3(1.,.66,.42)*pow(clamp(1.-n.z,0.,1.),2.)*max(n.x,0.)*.34+vec3(.42,.38,.85)*pow(clamp(1.-n.z,0.,1.),2.)*max(-n.x,0.)*.22;
-  a=nn.w>1.4&&n.z<-.5?0.:.97;z=.0118*uGain*nn.w;add=0.;}
  else if(f==6){// slate back, pale belly, dark tips, an amber beak
   float w=abs(s.x*2.-1.);
   if(s.z<.70){float fe=abs(fract(pow(w,.9)*17.)*2.-1.);c=mix(vec3(.22,.19,.40),vec3(.46,.41,.64),s.y*(1.-w));c*=1.-.45*smoothstep(.6,1.,fe)*smoothstep(.2,.5,w)-.25*smoothstep(.12,.0,s.y);c=mix(c,vec3(.05,.04,.13),smoothstep(.72,.88,w));}

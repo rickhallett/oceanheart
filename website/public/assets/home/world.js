@@ -56,7 +56,7 @@ const bS=buf(gl.ARRAY_BUFFER,seed),st=[0,1].map(()=>({p:buf(gl.ARRAY_BUFFER,pos,
 for(const s of st){for(const[k,d]of[['sim',0],['draw',1]]){s[k]=gl.createVertexArray();gl.bindVertexArray(s[k]);[s.p,s.v,bS].forEach((b,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(i,d)})}
  s.tf=gl.createTransformFeedback();gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,s.tf);gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER,0,s.p);gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER,1,s.v)}
 gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,null);gl.bindBuffer(gl.ARRAY_BUFFER,null);
-let cur=0;const zero=()=>new Float32Array(N*4),tText=texF(DW,DH,zero()),tFace=texF(DW,DH,zero()),tFaceN=texF(DW,DH,zero());
+let cur=0;const zero=()=>new Float32Array(N*4),tText=texF(DW,DH,zero());
 const up=(t,d)=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,DW,DH,gl.RGBA,gl.FLOAT,d)};
 
 // Any words become targets for every grain. Units: 1 is the height of the whole block.
@@ -69,21 +69,6 @@ function setText(s,aspect,font='"Instrument Serif",Georgia,serif'){
  const D=x.getImageData(0,0,c.width,c.height).data,px=[];for(let i=3,k=0;i<D.length;i+=4,k++)if(D[i]>120)px.push(k);if(!px.length)return 0;
  const d=zero();for(let i=0;i<N;i++){const k=px[Math.random()*px.length|0];d[i*4]=(k%c.width+Math.random()-c.width/2)/c.height;d[i*4+1]=.5-((k/c.width|0)+Math.random())/c.height}
  up(tText,d);textW=c.width/c.height;return textW}
-
-// Rick's portrait, one grain for about every pixel, lifted a little by its light.
-let faceOK=false;
-function setFace(img,deep){const w=phone?300:440,h=Math.round(w*1182/1080),c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});c.width=w;c.height=h;x.drawImage(img,0,0,w,h);const D=x.getImageData(0,0,w,h).data;
- const bg=new Uint8Array(w*h),q=[],ok=k=>{const r=D[k*4],g=D[k*4+1],b=D[k*4+2];return Math.min(r,g,b)>118&&Math.max(r,g,b)-Math.min(r,g,b)<46};
- for(let i=0;i<w;i++)q.push(i);for(let j=0;j<h;j++)q.push(j*w,j*w+w-1);while(q.length){const k=q.pop();if(bg[k]||!ok(k))continue;bg[k]=1;const i=k%w;if(i)q.push(k-1);if(i<w-1)q.push(k+1);if(k>=w)q.push(k-w);if(k<w*h-w)q.push(k+w)}
- // The depth picture says how far each point stands forward. Steep places get more grains, and a darker back closes the head.
- x.drawImage(deep,0,0,w,h);const E=x.getImageData(0,0,w,h).data,Z=420/1182*h/255,z=k=>E[k*4]*Z,cum=new Float32Array(w*h),nx=new Float32Array(w*h),ny=new Float32Array(w*h),nz=new Float32Array(w*h);let sum=0;
- for(let k=0;k<w*h;k++){const o=k*4,X=k%w/w,a=Math.min(D[o],D[o+1],D[o+2]),b=Math.max(D[o],D[o+1],D[o+2]);if(E[o]<4||(k>w*h*.7&&(X>.9||X<.12)&&a>95&&b-a<60))bg[k]=1}
- for(let k=0;k<w*h;k++){const X=k%w,Y=k/w|0;if(!bg[k]&&X>1&&Y>1&&X<w-2&&Y<h-2){const gx=(z(k+2)-z(k-2))/4,gy=(z(k+2*w)-z(k-2*w))/4,l=Math.hypot(gx,gy,1);nx[k]=-gx/l;ny[k]=gy/l;nz[k]=1/l}else nz[k]=1;if(!bg[k])sum+=Math.min(1/nz[k],3);cum[k]=sum}
- const d=zero(),m=zero();for(let i=0;i<N;i++){const v=(i*.61803398875%1)*sum;let a=0,b=w*h-1;while(a<b){const c=a+b>>1;cum[c]<v?a=c+1:b=c}const k=a,o=k*4,X=k%w,Y=k/w|0,e=Y>h*.9?(Y-h*.9)/(h*.1):0,back=i%9==0&&Y<h*.72,f=back?.42:1;
-  d[i*4]=(X+Math.random()-w/2)/h;d[i*4+1]=.5-(Y+Math.random())/h-e*e*Math.random()*.12;d[i*4+2]=(back?z(k)*.55:-z(k))/h+e*(Math.random()-.5)*.1;
-  d[i*4+3]=back?46+34*256+28*65536:D[o]+D[o+1]*256+D[o+2]*65536;m.set([nx[k],ny[k],back?-nz[k]:nz[k],back?1.6:1.12],i*4)}
- up(tFaceN,m);
- up(tFace,d);faceOK=N;}
 
 // ---------- frame buffers
 let W=0,H=0,scale=1,F={};
@@ -112,7 +97,7 @@ function matrix(c){const{p,f,r,u,tx,ty,sx,sy}=c,n=.02,far=600,a=1/tx,b=1/ty,z=-(
  m[12]=a*t[0]+sx*t[2];m[13]=b*t[1]+sy*t[2];m[14]=z*t[2]+w;m[15]=-t[2];return m}
 
 // ---------- the state the page writes to
-const S={q:0,sea:0,h:9,pitch:0,hz:.5,spd:4,amp:.3,day:0,storm:0,white:0,roll:0,calm:0,form:0,text:null,fee:0,feeOn:0,leave:0,face:null,vel:0,still:false,wind:1,air:[],dusk:0};
+const S={q:0,sea:0,h:9,pitch:0,hz:.5,spd:4,amp:.3,day:0,storm:0,white:0,roll:0,calm:0,form:0,text:null,fee:0,feeOn:0,leave:0,vel:0,still:false,wind:1,air:[],dusk:0};
 let sunNow=[0,1,0],boat=null,T=0,formT=0,prevForm=7,form=7,travel=0,PV=null,mesh=1.02,bend=0,pulse=-1,shock=9,hot=0,kick=0,mark=0,markD=0,sink=0,px=0,py=0,sx_=0,sy_=0,pf=0,near=0,seen=-9,lp=[0,0],pmoved=0,camS=null,boot=9,speed=0,lastP=null,wasSea=false,yaw=0,WT=0,ride=0,tilt=0,frames=0,ema=16,cool=0,ups=0;
 addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=1-e.clientY/innerHeight*2;seen=T;pmoved=Math.min(1.4,pmoved+Math.hypot(e.movementX||0,e.movementY||0)*.012)},{passive:true});
 const setForm=f=>{if(f==form)return;prevForm=form;form=f;formT=0;if(f==0&&kept){copyAll(kept,st[cur]);prevForm=0;formT=9}};
@@ -152,14 +137,12 @@ function frame(dt){
  mesh+=((form==1?-.05:boot>1.0?1.02:0)-mesh)*(1-Math.exp(-dt*(form==1?5:2.3)));if(q>.05)mesh=Math.max(mesh,1.02);
  if(pulse<1.3){const b=pulse;pulse+=dt*mix(.55,1.1,cl(pulse));if(b<1.02&&pulse>=1.02){shock=0;hot=1}}hot*=Math.exp(-dt*1.6);
  const fs=S.fee;sink+=(fs-sink)*(1-Math.exp(-dt*1.5));kick*=Math.exp(-dt*5);mark+=((form==4?cl(1.15-sink):0)-mark)*(1-Math.exp(-dt*3));if(markD>0)markD=markD>3?0:markD+dt;
- const mx=form==6?sx_:px,my=form==6?sy_:py,D=nor(add(c.f,add(mul(c.r,(mx+c.sx)*c.tx),mul(c.u,(my+c.sy)*c.ty))));let ax=c;
+ const mx=form==6?sx_:px,my=form==6?sy_:py,D=nor(add(c.f,add(mul(c.r,(mx+c.sx)*c.tx),mul(c.u,(my+c.sy)*c.ty))));
  let o=[0,0,0],k=1;const mid=d=>add(c.p,mul(add(c.f,add(mul(c.r,c.sx*c.tx),mul(c.u,c.sy*c.ty))),d));
  if(form==1){const d=10;o=mid(d);k=Math.min(1.72*c.tx*d/textW,1.25*c.ty*d)}
  if(form==4){k=Math.min(5.6,1.72*c.tx*12.5/textW);o=[0,k*.155+.06,-12.5]}
- if(form==5&&S.face){const d=9,b=S.face,X=(b.x/innerWidth)*2-1,Y=1-(b.y/innerHeight)*2;o=add(c.p,mul(add(c.f,add(mul(c.r,(X+c.sx)*c.tx),mul(c.u,(Y+c.sy)*c.ty))),d));k=b.h/innerHeight*2*c.ty*d;ax=basis(sub(o,c.p),[0,1,0],0)}
- const turn=Math.sin(T*.42)*.17-.07+sx_*.05;
- const gu={uT:T,uDt:sd,uFT:formT,uTravel:travel,uTube:tube,uBend:bend,uSink:sink,uKick:kick,uShock:shock,uPF:pf,uCount:N,uBirds:phone?26:46,uLeave:S.leave,uWind:S.wind,uForm:form,uPrev:prevForm,uDim:[DW,DH],uCam:c.p,uPD:D,uO:o,uR:ax.r,uU:ax.u,uF:ax.f,uScale:k,uTurn:[Math.sin(turn),Math.cos(turn)],uPersp:k/9,uNear:near,uBirdG:phone?1.45:1.1,uText:tText,uFace:tFace,uFaceN:tFaceN,uCurve:tCurve,uPearl:pearl,
-  uVP:VP,uPVP:pv,uRes:[W,H],uGain:(phone?1.9:1.05)*(k/7),uDay:S.day,uAlpha:1,uHeat:cl(1-formT/2),uMirror:0};
+ const gu={uT:T,uDt:sd,uFT:formT,uTravel:travel,uTube:tube,uBend:bend,uSink:sink,uKick:kick,uShock:shock,uPF:pf,uCount:N,uBirds:phone?26:46,uLeave:S.leave,uWind:S.wind,uForm:form,uPrev:prevForm,uDim:[DW,DH],uCam:c.p,uPD:D,uO:o,uR:c.r,uU:c.u,uF:c.f,uScale:k,uNear:near,uBirdG:phone?1.45:1.1,uText:tText,uCurve:tCurve,uPearl:pearl,
+  uVP:VP,uPVP:pv,uRes:[W,H],uDay:S.day,uAlpha:1,uHeat:cl(1-formT/2),uMirror:0};
  // physics
  if(form!=7||formT<3){const a=st[cur],b=st[1-cur];P.sim.set(gu);gl.bindVertexArray(a.sim);gl.enable(gl.RASTERIZER_DISCARD);gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,b.tf);gl.beginTransformFeedback(gl.POINTS);gl.drawArrays(gl.POINTS,0,N);gl.endTransformFeedback();gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,null);gl.disable(gl.RASTERIZER_DISCARD);cur=1-cur}
  gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
@@ -177,11 +160,11 @@ function frame(dt){
   const sun=q>.5,R=sun?sunR*(1+.012*Math.sin(T*.9)):.62,at_=sun?sunP:pearl,hu={uVP:VP,uPearl:at_,uT:T,uHot:hot,uRad:R,uFade:cl(mesh),uLife:sun?1:0,uNear_:ss(.86,.985,q),uR:c.r,uU:c.u};gl.bindVertexArray(vao0);
   P.pearl.set({...hu,uS:R*1.02,uHalo:0});if(mesh>.5)gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);P.pearl.set({...hu,uPearl:add(at_,mul(c.f,sun?-.02:-.9)),uS:sun?R*8:5.5+hot*5,uHalo:1});if(q<.14||sun)gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
- // light or shade in the air behind the words, drawn into the sky so there is no edge to see and the face stands in front of it
+ // light or shade in the air behind the words, drawn into the sky so there is no edge to see
  if(sea)for(const a of S.air)if(a.a>.004){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);P.air.set({uBox:[a.x/innerWidth,1-a.y/innerHeight,a.w/innerWidth/2,a.h/innerHeight/2],uCol:a.c,uA_:a.a,uAsp:asp,uT:T});tri()}
  if(sea&&boat){gl.bindVertexArray(vaoB);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);for(const i of[1,0]){P.boat.set({...boat,uFlip:i});gl.drawArrays(gl.TRIANGLES,0,nB);gl.clear(gl.DEPTH_BUFFER_BIT)}gl.disable(gl.DEPTH_TEST)}
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
- if(form!=7||formT<2){gl.bindVertexArray(st[cur].draw);if(form==4){P.grain.set({...gu,uMirror:1});gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,N)}const solid=(form==5||form==6)&&formT>1.1;if(solid){gl.enable(gl.DEPTH_TEST);gl.depthMask(true)}P.grain.set({...gu,uMirror:0,uSolid:solid?1:0});gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,N)}
+ if(form!=7||formT<2){gl.bindVertexArray(st[cur].draw);if(form==4){P.grain.set({...gu,uMirror:1});gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,N)}const solid=form==6&&formT>1.1;if(solid){gl.enable(gl.DEPTH_TEST);gl.depthMask(true)}P.grain.set({...gu,uMirror:0,uSolid:solid?1:0});gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,N)}
  gl.depthMask(true);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,F.ms.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,F.a.f);gl.blitFramebuffer(0,0,W,H,0,0,W,H,gl.COLOR_BUFFER_BIT,gl.NEAREST);
  // light spilling over
@@ -193,5 +176,5 @@ function frame(dt){
 }
 // Drop the resolution, never the motion, when a machine is struggling.
 function pace(ms){ema+=(ms-ema)*.06;if(frames>50&&cool--<0){if(ema>21&&scale>.45){scale*=.84;cool=45}else if(ema<17.4&&scale<1&&ups<3){ups++;scale=Math.min(1,scale*1.08);cool=420}}}
-return{S,frame,keep,rest(){pmoved=pf=0},calm(){setForm(7);formT=9;ride=yaw=tilt=speed=0;sx_=sy_=px=py=0;mark=0;PV=null},pace,setText,setFace,resize,sound:null,pulse:pulseGo,erupt(){kick=1;markD=.01},plop(){markD=.01},info:()=>({W,H,scale,ema,form,N,speed,face:faceOK,mesh}),get speed(){return speed}}
+return{S,frame,keep,rest(){pmoved=pf=0},calm(){setForm(7);formT=9;ride=yaw=tilt=speed=0;sx_=sy_=px=py=0;mark=0;PV=null},pace,setText,resize,sound:null,pulse:pulseGo,erupt(){kick=1;markD=.01},plop(){markD=.01},info:()=>({W,H,scale,ema,form,N,speed,mesh}),get speed(){return speed}}
 })();
